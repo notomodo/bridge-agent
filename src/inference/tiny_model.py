@@ -70,8 +70,9 @@ def predict_value(model: TinyBridgeNet, context: dict) -> float:
             try:
                 from ..bridge_engine.cards import Card, Suit, Rank
 
-                suit_char = card_str[0]
-                rank_str = card_str[1:]
+                # Cards are rank-first: "10C", "SA" — suit is last char
+                suit_char = card_str[-1]
+                rank_str = card_str[:-1]
                 suit_map = {"S": Suit.SPADES, "H": Suit.HEARTS, "D": Suit.DIAMONDS, "C": Suit.CLUBS}
                 rank_map = {
                     "2": Rank.TWO, "3": Rank.THREE, "4": Rank.FOUR, "5": Rank.FIVE,
