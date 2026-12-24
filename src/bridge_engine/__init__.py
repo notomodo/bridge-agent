@@ -1,4 +1,4 @@
-"""Bridge rules engine: deals, bidding, play, scoring, PBN import/export."""
+"""Package init for bridge engine."""
 
 from .deal import Deal
 from .hand import Hand

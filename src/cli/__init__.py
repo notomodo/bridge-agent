@@ -1,3 +1,3 @@
-"""Command-line interface for playing and watching Bridge deals."""
+"""CLI package."""
 
 __all__ = []

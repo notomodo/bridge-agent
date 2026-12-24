@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bridge Agent</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div id="app">
+  <!-- Top bar -->
+  <header id="topbar">
+    <div class="tb-left">
+      <span class="logo">&#9824; Bridge Agent</span>
+      <span class="tb-info" id="deal-info">Deal 1</span>
+    </div>
+    <div class="tb-center">
+      <span id="contract-display" class="contract-badge">—</span>
+      <span id="trump-display" class="trump-badge"></span>
+    </div>
+    <div class="tb-right">
+      <span class="score-box">NS <b id="tricks-ns">0</b></span>
+      <span class="score-box">EW <b id="tricks-ew">0</b></span>
+      <button id="new-deal-btn" onclick="newDeal()">New Deal</button>
+    </div>
+  </header>
+
+  <!-- Main table area -->
+  <div id="table-wrap">
+    <div id="felt">
+      <!-- North -->
+      <div class="player-zone north" id="zone-N">
+        <div class="player-tag"><span class="p-name" id="name-N">North</span><span class="p-role" id="role-N"></span></div>
+        <div class="card-row" id="hand-N"></div>
+      </div>
+
+      <!-- West -->
+      <div class="player-zone west" id="zone-W">
+        <div class="player-tag"><span class="p-name">West</span><span class="p-role" id="role-W"></span></div>
+        <div class="card-col" id="hand-W"></div>
+      </div>
+
+      <!-- Center: trick area -->
+      <div id="center-area">
+        <div id="dummy-banner" class="hidden"></div>
+        <div id="trick-zone">
+          <div id="trick-N" class="trick-slot"></div>
+          <div id="trick-E" class="trick-slot"></div>
+          <div id="trick-S" class="trick-slot"></div>
+          <div id="trick-W" class="trick-slot"></div>
+        </div>
+        <div id="trick-status"></div>
+      </div>
+
+      <!-- East -->
+      <div class="player-zone east" id="zone-E">
+        <div class="player-tag"><span class="p-name">East</span><span class="p-role" id="role-E"></span></div>
+        <div class="card-col" id="hand-E"></div>
+      </div>
+
+      <!-- South (you) -->
+      <div class="player-zone south" id="zone-S">
+        <div class="player-tag"><span class="p-name">South (You)</span><span class="p-role" id="role-S"></span></div>
+        <div class="card-row" id="hand-S"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom panel: bidding / play / result -->
+  <div id="bottom-panel">
+    <!-- Auction -->
+    <div id="auction-section" class="panel-sec">
+      <div class="sec-title">Auction</div>
+      <div id="auction-log" class="auction-strip"></div>
+      <div id="bid-box">
+        <div id="bid-hint" class="hint">Your turn to bid</div>
+        <div id="bid-buttons"></div>
+      </div>
+    </div>
+
+    <!-- Play -->
+    <div id="play-section" class="panel-sec hidden">
+      <div class="sec-title">Your Hand</div>
+      <div id="play-hint" class="hint">Click a card to play</div>
+      <div id="play-buttons"></div>
+    </div>
+
+    <!-- Result -->
+    <div id="result-section" class="panel-sec hidden">
+      <div class="sec-title">Result</div>
+      <div id="result-text"></div>
+      <button class="btn primary" onclick="newDeal()">Next Deal</button>
+    </div>
+  </div>
+
+  <!-- Sidebar: log only -->
+  <div id="sidebar">
+    <div class="side-sec">
+      <div class="side-title">Log</div>
+      <div id="log" class="log-box"></div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>

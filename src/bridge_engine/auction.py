@@ -116,8 +116,18 @@ class Auction:
             return None, "passed out"
         bid = self.last_bid()
         assert bid is not None and bid.level and bid.denomination
-        # Declarer = first player to bid the denomination (the opener of the suit/NT)
-        declarer = bid.player
+        # Declarer = first player of the winning partnership to bid this denomination
+        # Find the partnership of the last (highest) bidder
+        last_player = bid.player
+        partnership = "NS" if last_player in ("N", "S") else "EW"
+        declarer = last_player
+        # Search backwards for the first bid of this denomination by the same partnership
+        for c in reversed(self.calls):
+            if c.is_bid() and c.denomination == bid.denomination:
+                if (c.player in ("N", "S") and partnership == "NS") or \
+                   (c.player in ("E", "W") and partnership == "EW"):
+                    declarer = c.player
+                    break
         from .contract import Contract, Denomination
 
         return (

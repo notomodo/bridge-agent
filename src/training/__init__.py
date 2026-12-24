@@ -1,4 +1,4 @@
-"""Training pipeline: data generation, supervised fine-tuning, RL."""
+"""Training package."""
 
 from .data_gen import generate_self_play_data
 

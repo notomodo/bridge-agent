@@ -1,8 +1,8 @@
-"""Self-play data generation: simulate boards and record (state, action, outcome).
+"""Self-play data generation: simulate boards and record decisions.
 
-Phase 4 implements the full self-play loop with neural agents and curriculum.
-This module provides a usable placeholder that generates random deals between
-rule-based agents and records minimal outcomes, plus a CLI entry point:
+Produces JSONL records in the legacy DecisionRecord format (context_json +
+reward_imps), which the training script auto-detects and converts to 72-dim
+feature vectors.
 
     python -m src.training.data_gen --num-deals 500 --out simulations/train.jsonl
 """
@@ -30,9 +30,9 @@ class DecisionRecord:
     board_id: int
     phase: str  # "auction" or "play"
     player: str
-    context_json: str        # JSON-serialized observation
-    action_json: str         # JSON-serialized action
-    reward_imps: float       # outcome in IMPs for this side
+    context_json: str
+    action_json: str
+    reward_imps: float
     contract_made: bool
     tricks_taken: int
 
@@ -46,7 +46,7 @@ def simulate_board(board_id: int, dealer: str, vulnerable: dict[str, bool]) -> l
 
     # --- Auction ---
     auction = deal.auction
-    max_calls = 40  # safety cap against non-terminating auctions
+    max_calls = 40
     calls_made = 0
     while not auction.is_closed() and calls_made < max_calls:
         player = auction.current_player
@@ -66,7 +66,6 @@ def simulate_board(board_id: int, dealer: str, vulnerable: dict[str, bool]) -> l
 
     records: list[DecisionRecord] = []
     if contract is None:
-        # Passed out: record a single "auction" decision with zero reward
         records.append(
             DecisionRecord(
                 board_id=board_id,
@@ -151,11 +150,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate self-play Bridge data")
     parser.add_argument("--num-deals", type=int, default=500, help="number of deals")
     parser.add_argument("--seed", type=int, default=42, help="random seed")
-    parser.add_argument(
-        "--out",
-        default="simulations/train.jsonl",
-        help="output JSONL path",
-    )
+    parser.add_argument("--out", default="simulations/train.jsonl", help="output JSONL path")
     args = parser.parse_args()
 
     records = generate_self_play_data(args.num_deals, args.seed, args.out)
