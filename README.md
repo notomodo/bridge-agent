@@ -84,10 +84,14 @@ pip install -r requirements.txt
 python -m src.cli.play --deals 5 --verbose
 ```
 
-### 3. Train on Google Colab
+### 3. Train — Google Colab (recommended) or local (tiny demo)
 
 Open `notebooks/01_sft_training.ipynb` in Google Colab, connect a T4 runtime,
 and run the cells end-to-end. See `docs/training.md`.
+
+Your laptop has no GPU and limited RAM, so full model training is best done on
+Colab. A tiny local training script (`scripts/train_tiny_local.py`) is provided
+for learning the pipeline on CPU.
 
 ### 4. Quantize for phone
 

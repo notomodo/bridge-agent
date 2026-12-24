@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import Optional
 
 from ..bridge_engine.auction import Auction, Call, CallType
-from ..bridge_engine.cards import Card, Suit
+from ..bridge_engine.cards import Card, Suit, suit_length
 from ..bridge_engine.deal import Deal
 from ..bridge_engine.hand import Hand
 from .base import Agent

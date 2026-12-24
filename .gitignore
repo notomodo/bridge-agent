@@ -43,6 +43,9 @@ models/*.onnx
 !models/.gitkeep
 notebooks/*.ipynb_checkpoints/
 
+# Source books (large PDFs — kept locally for reference; track with Git LFS if desired)
+books/*.pdf
+
 # Colab
 content/
 drive/

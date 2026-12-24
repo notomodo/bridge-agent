@@ -2,6 +2,14 @@
 
 Fill this in from your 3 books. Columns: Book | Chapter/Page | Convention/Technique | System | Notes.
 
+## Your source books (in `books/`)
+
+| Book | File |
+|------|------|
+| 25 Bridge Conventions You Should Know | `books/25-Bridge-Conventions-You-Should-Know-Seagram-e-Smith-1.pdf` |
+| 2/1 Game Forcing System | `books/2over1 Game Forcing System.pdf` |
+| Teach Yourself VISUALLY Bridge | `books/Teach Yourself VISUALLY Bridge by David Galt (z-lib.org).pdf` |
+
 | Book | Source | Convention / Technique | Bidding system | Notes |
 |------|--------|------------------------|----------------|-------|
 |      |        | Opening bids (1-level)   |                |       |
