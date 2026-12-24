@@ -8,8 +8,9 @@ let dealCounter = 1;
 const SUIT_SYM = { S: "♠", H: "♥", D: "♦", C: "♣" };
 
 function fmt(cardStr) {
-  const suit = cardStr[0];
-  let rank = cardStr.slice(1);
+  // Cards are rank-first: "10C", "SA", "DH", "CK" — suit is the LAST char
+  const suit = cardStr[cardStr.length - 1];
+  let rank = cardStr.slice(0, -1);
   if (rank === "T") rank = "10";
   const color = (suit === "H" || suit === "D") ? "red" : "black";
   return { suit: SUIT_SYM[suit] || suit, rank, color };
