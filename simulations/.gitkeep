@@ -1,0 +1,2 @@
+# Self-play deals and training tuples go here.
+# Large JSONL/Parquet files are gitignored; keep locally or on Google Drive.

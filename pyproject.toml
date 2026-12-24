@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bridge-agent"
+version = "0.1.0"
+description = "Offline Bridge playing agent: learns conventions from books, trains via self-play simulation, quantized for phone."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "notomodo" }]
+license = { text = "MIT" }
+dependencies = ["pyyaml>=6.0", "numpy>=1.26", "pandas>=2.0"]
+# Bridge engine core (pure Python, no heavy ML at runtime)
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.3",
+    "transformers>=4.41",
+    "peft>=0.11",
+    "bitsandbytes>=0.43",
+    "accelerate>=0.28",
+    "datasets>=2.18",
+    "tensorboard>=2.15",
+]
+inference = [
+    "onnxruntime>=1.17",
+    # llama.cpp python bindings are installed separately per platform
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+    "black>=24.0",
+    "pre-commit>=3.5",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["src*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.black]
+line-length = 100

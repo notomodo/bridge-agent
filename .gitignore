@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Data & models (large — use Git LFS or keep local)
+simulations/*.jsonl
+simulations/*.parquet
+models/*.bin
+models/*.pt
+models/*.pth
+models/*.gguf
+models/*.onnx
+!models/.gitkeep
+notebooks/*.ipynb_checkpoints/
+
+# Colab
+content/
+drive/
+
+# OS
+Thumbs.db
+ehthumbs.db
+
+# Environments
+.env
+.venv

@@ -1,0 +1,4 @@
+# Laptop runtime — offline Bridge engine + rule-based agent (no ML required)
+pyyaml>=6.0
+numpy>=1.26
+pandas>=2.0
